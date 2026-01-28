@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Barhomi ❤️</title>
+</head>
+<body style="margin:0;background:black;color:white;text-align:center;font-family:sans-serif;">
+
+<h1 style="color:red;margin-top:40vh;">Barhomi ❤️</h1>
+<p>اضغط على الشاشة 🌹</p>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+let music = document.getElementById("music");
+let messages = [
+ "🎂 كل عام وانت سعيد حبيب قلبي",
+ "💋 أول هدية (kiss for my baby)",
+ "🎁 يلا منشوف ثاني هدية",
+ "🛒 نتسوق حتى أطبخ لحبيبي",
+ "🤍 استراحة big hug لأنك أكيد تعبت",
+ "🍳 نطبخ الأشياء الي يحبها حبيب قلبي",
+ "🎀 يلا نفتح ثالث هدية",
+ "❤️ رابع هدية (أحبك)"
+];
+let i = 0;
+
+document.body.onclick = () => {
+  if (music.paused) music.play();
+  if (navigator.vibrate) navigator.vibrate(60);
+
+  document.body.innerHTML += "<div style='font-size:22px;margin:15px;color:#ff4d4d;'>" 
+  + messages[i] + "</div>";
+
+  i++;
+  if (i >= messages.length) i = messages.length - 1;
+};
+</script>
+
+</body>
+</html>
